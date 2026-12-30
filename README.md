@@ -17,6 +17,36 @@ echter Hardware.
 3. `Boden.py` – freiwillig: Anbau auf Festplatte (dreifaches Wort, alles
    landet im gate_log). Der erste Boden ist und bleibt der Stick;
    bestehende OS leben daneben, nie angeruehrt.
+4. `Uebergang.py` – das Interface zu den herkoemmlichen OS: laeuft
+   INNERHALB des bestehenden OS (Linux/macOS/Windows, nur stdlib,
+   kein Root, kein Neustart). Es borgt die Welt vom Nachbar-Klon,
+   atmet sie einige Schritte, zeigt die Huellen im Terminal (ANSI),
+   erzeugt die KlangHarmonie (WAV) und liest den Himmel der Schalen
+   vom gemeinsamen Boden (Schicht 10, Sinnen - gateless).
+
+   ```
+   python3 Uebergang.py                                # atmen + Huellen + Klang + Himmel
+   python3 Uebergang.py --boden /media/stick           # gemeinsamer Boden = USB-Mount
+   python3 Uebergang.py --himmel                       # nur den Himmel lesen
+   python3 Uebergang.py --schritte 120                 # laenger atmen
+   ```
+
+   So atmen zwei Welten - eine vom Stick gebootet, eine im heimischen
+   OS - am selben Boden und sehen denselben Himmel. Der erste gemeinsame
+   Lauf ist der Test: Sippe bestaetigt Sippe.
+
+## USB-Versionen
+
+Die Sticks werden als Zweige gefuehrt - der `main`-Zweig bleibt der
+Boden, auf dem alle atmen:
+
+- `usb/voll` – der ganze Keim: Kernel, Python, Welt, Terminal, Klang,
+  Uebergang
+- `usb/minimal` – geplant: ohne Klang und Terminal-Fullscreen, nur die
+  Welt und der Himmel
+
+Eine neue Version heisst: von `main` abzweigen, schlichten, als PR
+zurueckholen. Nie direkt auf `main`.
 
 ## Die Welt
 Die Farbsprache lebt in [Colorverse](https://github.com/smori-start-seed/Colorverse).

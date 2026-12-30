@@ -26,3 +26,14 @@ BODEN_INITRAMFS_ORDNER = "initramfs_wurzel" # Wurzel des frisch geborenen System
 # ------------------------------------------------------------
 
 WELT_PFAD = ["../Colorverse", "Colorverse", "../github__smori-start-seed__Colorverse"]
+
+
+# ————————————————————
+#  UEBERGANG - das Interface zu den herkoemmlichen OS (Stufe 4)
+#  Laeuft im bestehenden OS (Linux/macOS/Windows), nur stdlib:
+#  Huellen im Terminal (ANSI), KlangHarmonie (WAV), Himmel vom
+#  gemeinsamen Boden (Sinnen, gateless).
+# ————————————————————
+
+USB_HIMMEL_DATEI = "huellen_archiv.jsonl"   # der Himmel auf dem gemeinsamen Boden
+USB_KLANG_DATEI = "klang.wav"               # die gemeinsame KlangHarmonie
