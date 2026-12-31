@@ -9,10 +9,21 @@ existing operating system.
 
 | File | Purpose |
 |------|---------|
+| `Gate.py` | Consent gate: ledger-based permissions for boot and installation actions |
 | `Keim.py` | First-boot attestation on real hardware: anchors memory, optional systemd user service |
-| `Bootsatz.py` | Builds bootable media: kernel + initramfs, Colorverse as PID 1, no login |
-| `Boden.py` | Optional disk installation (requires triple-word confirmation, all logged) |
+| `Bootsatz.py` | Builds bootable media: kernel + initramfs, Colorverse as PID 1, no login. Requires Gate consent. |
+| `Boden.py` | Optional disk installation (requires triple-word confirmation + Gate consent, all logged) |
 | `Uebergang.py` | Runs the Colorverse world inside an existing OS (Linux/macOS/Windows, stdlib only, no root) |
+
+## Gate (Consent)
+
+All boot and installation actions require prior consent via the Gate:
+
+- `Bootsatz.py` asks for consent before building bootable media (channel: `bootsatz-bauen`)
+- `Boden.py` asks for triple-word confirmation + Gate consent before disk installation
+- `Keim.py` asks before installing a systemd service
+
+Consent is stored in `vereinbarungen.json` (ledger) and all attempts are logged in `gate_log.json`.
 
 ## Usage
 
