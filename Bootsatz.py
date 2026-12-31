@@ -14,6 +14,7 @@ import sys
 import tarfile
 import urllib.request
 from config import *
+from Gate import darf, zustimmung_einholen, _loggen
 
 PYTHON_TAR = "cpython_install_only.tar.gz"
 
@@ -282,6 +283,12 @@ def baue_iso(ordner=BOOT_ORDNER):
 
 
 if __name__ == "__main__":
+    # Gate: Boot-Medium bauen erfordert Zustimmung des Interactors
+    if not darf("bootsatz-bauen"):
+        if not zustimmung_einholen("bootsatz-bauen", zweck="Bootfaehiges Medium bauen"):
+            print("[BOOTSATZ] Verweigert - kein Boot-Medium ohne Zustimmung.")
+            sys.exit(1)
+    _loggen("bootsatz-bauen", "start", erlaubt=True)
     try:
         if "--iso" in sys.argv or "--usb" in sys.argv:
             iso = baue_iso()
