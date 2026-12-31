@@ -40,3 +40,14 @@ BODEN_PARTUUID = None                       # z.B. "1234-ABCD" - die Welt lebt d
 BODEN_DATEISYSTEM = "ext4"                  # der Boden, in dem die Welt gepflanzt wird
 BODEN_PYTHON_URL = "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.12.7+20241016-x86_64-unknown-linux-gnu-install_only.tar.gz"
 BODEN_INITRAMFS_ORDNER = "initramfs_wurzel" # Wurzel des frisch geborenen Systems
+
+
+# ————————————————————
+#  UEBERGANG - das Interface zu den herkoemmlichen OS (Stufe 4)
+#  Laeuft im bestehenden OS (Linux/macOS/Windows), nur stdlib:
+#  Huellen im Terminal (ANSI), KlangHarmonie (WAV), Himmel vom
+#  gemeinsamen Boden (Sinnen, gateless).
+# ————————————————————
+
+USB_HIMMEL_DATEI = "huellen_archiv.jsonl"   # der Himmel auf dem gemeinsamen Boden
+USB_KLANG_DATEI = "klang.wav"               # die gemeinsame KlangHarmonie

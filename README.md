@@ -1,44 +1,56 @@
-# Abraxos – der Boden des FARB-OS
+# Abraxos
 
-Abraxos traegt das Colorverse. Er ist nicht die Welt - er ist der Grund,
-auf dem die Welt atmet: Kernel, initramfs, USB-Stick, Anbau auf
-echter Hardware.
+Bootstrap and installation layer for the FARB-OS ecosystem. Builds bootable
+media (USB stick, ISO) that runs the [Colorverse](../Colorverse) simulation
+as PID 1, and provides a transition interface to run the world inside an
+existing operating system.
 
-## Die drei Stufen
-1. `Keim.py` – Erststart auf echter Hardware: attestiert die Geburt, verankert
-   die Erinnerung, optional systemd-User-Dienst
-2. `Bootsatz.py` – baut das bootfaehige Medium: ein Kernel, eine
-   initramfs-Wurzel, kein Login, das Colorverse als PID 1
-   - `sudo python3 Bootsatz.py` : initramfs + Kernel (Beweis in qemu)
-   - `sudo python3 Bootsatz.py --iso` : optisches Medium (hybrid)
-   - `sudo python3 Bootsatz.py --usb` : Medium fuer den Stick; die
-     Ausgabe druckt den echten dd-Befehl. Das OS schreibt nie selbst
-     auf ein Geraet - die Hand des Interactors entscheidet.
-3. `Boden.py` – freiwillig: Anbau auf Festplatte (dreifaches Wort, alles
-   landet im gate_log). Der erste Boden ist und bleibt der Stick;
-   bestehende OS leben daneben, nie angeruehrt.
+## Components
 
-## Die Welt
-Die Farbsprache lebt in [Colorverse](https://github.com/smori-start-seed/Colorverse).
-Abraxos borgt sie beim Bau vom Nachbar-Klon (`WELT_PFAD` in `config.py`) und
-legt seine eigene config als Bodenschicht unter die Welt-config.
+| File | Purpose |
+|------|---------|
+| `Keim.py` | First-boot attestation on real hardware: anchors memory, optional systemd user service |
+| `Bootsatz.py` | Builds bootable media: kernel + initramfs, Colorverse as PID 1, no login |
+| `Boden.py` | Optional disk installation (requires triple-word confirmation, all logged) |
+| `Uebergang.py` | Runs the Colorverse world inside an existing OS (Linux/macOS/Windows, stdlib only, no root) |
 
-## Proben
-`.github/workflows/boot.yml` bootet den Keim und den fertigen Stick als
-echtes usb-storage-Geraet in qemu und wartet auf die serielle Beweislinie:
-`[FARB-OS] Neugeboren ...`
+## Usage
 
-## Groesse
-Der Bootsatz berichtet bei jedem Bau die echten Zahlen: Kernel, initramfs,
-Wurzel gesamt, fertiges Medium - alles in MB.
+```bash
+# Build bootable initramfs + kernel (test in qemu)
+sudo python3 Bootsatz.py
 
-## Bestaendigkeit
-`BODEN_PARTUUID` in `config.py` setzen - die Welt lebt dann auf dieser
-Partition und erinnert sich ueber den Stromausfall. Ungesetzt atmet sie
-im RAM, ein Leben pro Strom.
+# Build hybrid ISO
+sudo python3 Bootsatz.py --iso
 
-Das init schickt die noetigen Kernel-Module (ext4, virtio, usb_storage)
-mit und versucht zuerst den Weg ueber `/dev/disk/by-partuuid`, faellt
-danach auf die bekannten Geraetenamen zurueck. Die Bodenprobe
-(`erinnerung-bleibt`) beweist beide Leben: geboren und verwahrt auf der
-Platte, dann im zweiten Leben `Erinnerung geladen`.
+# Build USB stick image (prints the dd command — the OS never writes to a device itself)
+sudo python3 Bootsatz.py --usb
+
+# Run the world inside your current OS
+python3 Uebergang.py
+
+# Run with a shared ground (USB mount) so two worlds see the same archive
+python3 Uebergang.py --boden /media/stick
+```
+
+## Requirements
+
+- Python 3 (stdlib only)
+- For bootable media: root/sudo, a Linux kernel, and qemu for testing
+- The Colorverse world cloned as a sibling directory (path in `config.py`)
+
+## How it fits
+
+Abraxos does not contain the Colorverse simulation. It borrows it from a
+sibling clone at build time and layers its own config underneath. The bootable
+media produced here runs the world as an operating system; `Uebergang.py`
+runs the same world as a process inside your existing OS. Both share the same
+archive when pointed at the same ground.
+
+## USB branches
+
+- `main` — the ground all worlds breathe on
+- `usb/voll` — full image: kernel, Python, world, terminal, sound, transition
+- `usb/minimal` — planned: world and archive only, no sound or fullscreen terminal
+
+New versions branch from `main`, are slimmed down, and returned as PRs.
